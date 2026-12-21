@@ -2,7 +2,7 @@
 
 A responsive, single-page website for **Gungun Makeover Studio** in Rath, Uttar Pradesh. It presents the studio, its beauty and makeup services, a lookbook, Instagram links, location details, and appointment enquiry options.
 
-The project is a static frontend: it does not require a database, API, authentication service, or server-side runtime. Appointment and general enquiries are sent to WhatsApp, while Google Maps provides directions to the studio.
+The project is a static frontend: it does not require a database, API, authentication service, or server-side runtime. Visitors can send appointment enquiries through WhatsApp or Instagram, and Google Maps provides directions to the studio.
 
 ## Project at a glance
 
@@ -25,7 +25,7 @@ The project is a static frontend: it does not require a database, API, authentic
 - Responsive images with small and full-size WebP variants
 - Lazy-loaded below-the-fold images and eager loading for the hero
 - Native gallery lightbox with close, backdrop, arrow, and focus behavior
-- Appointment form that builds a prefilled WhatsApp message
+- Appointment form that prepares the same enquiry for WhatsApp and Instagram
 - Direct WhatsApp enquiry links for services and makeup training
 - Google Maps directions
 - Schema.org `BeautySalon` structured data
@@ -43,7 +43,7 @@ React state is used for:
 - the active navigation section
 - the selected gallery image
 - the lightbox trigger
-- the appointment form's fallback WhatsApp status
+- the appointment form's validation and booking feedback
 
 There is no client-side router or global state library. Navigation uses in-page hash anchors such as `#services` and `#gallery`.
 
@@ -91,7 +91,7 @@ Lucide React provides interface icons. [`src/ui.jsx`](src/ui.jsx) provides a cus
 │   └── images/studio-mark.webp
 ├── src/
 │   ├── App.jsx                # Page composition and sections
-│   ├── AppointmentForm.jsx    # WhatsApp appointment form
+│   ├── AppointmentForm.jsx    # WhatsApp and Instagram appointment form
 │   ├── main.jsx               # React entry point
 │   ├── studio.js              # Studio data and helpers
 │   ├── styles.css             # Design system and responsive CSS
@@ -151,29 +151,23 @@ The lightbox supports:
 
 The enquiry form collects:
 
-- required name
-- required service
-- optional event date
-- optional additional details
+- Required first name, last name, makeup service and preferred appointment time
+- Optional event date and additional details
 
-On submission, [`src/AppointmentForm.jsx`](src/AppointmentForm.jsx):
+Both booking buttons validate the form and call `appointmentMessage()` in [`src/studio.js`](src/studio.js). The generated message uses DD-MM-YYYY for the event date. The native date picker uses the device's locale, with the formatted date shown below the input after selection.
 
-1. prevents normal form submission;
-2. trims text fields;
-3. applies custom name validation;
-4. calls `appointmentMessage()` in `studio.js`;
-5. URL-encodes the resulting message;
-6. opens the studio's `wa.me` URL;
-7. displays a fallback link if the browser blocks popup opening.
+- **WhatsApp** opens the studio's chat with the URL-encoded message and offers a direct link if the new tab is blocked.
+- **Instagram** copies the message and opens the studio's direct-message link. Visitors paste the message and send it themselves. If copying fails, the form shows the full message with a copy button and a manual selection option. The direct-message and profile links remain available.
 
-The browser opens WhatsApp. The site does not submit or retain enquiry data.
+The time choices in `appointmentTimes` are enquiry preferences. Confirm the studio's hours and update the list as needed. The form preserves entered values during validation and handoff. The website does not store enquiry data.
 
 ## Content and configuration
 
 Most business content is centralized in [`src/studio.js`](src/studio.js). Update this file for:
 
 - studio name and telephone number
-- WhatsApp and Instagram URLs
+- WhatsApp, Instagram profile and Instagram DM URLs
+- preferred appointment time choices
 - Instagram handle
 - street address
 - Google Maps destination

@@ -189,19 +189,35 @@ address { font-style: normal; }
 .contact-row svg { margin-top: .12rem; color: var(--deep-rose); }
 .contact-row a { text-decoration-color: #ac788a; text-underline-offset: .2em; }
 .contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.1rem; margin-top: 1.5rem; }
-.appointment-form { min-width: 0; padding: clamp(1.15rem, 3.2vw, 2.45rem); border: 1px solid var(--line); background: #fffdfb; }
+.appointment-form { min-width: 0; padding: clamp(1.15rem, 3.2vw, 2.45rem); border: 1px solid var(--line); background: #fffdfb; container-type: inline-size; }
 .appointment-form h3 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 .appointment-form > p { margin: .42rem 0 1.25rem; color: var(--muted); }
-.form-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1rem; margin-bottom: 1.1rem; }
+.form-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1rem; min-width: 0; margin: 0 0 1.1rem; padding: 0; border: 0; }
 .form-fields label { min-width: 0; font-size: .9rem; font-weight: 700; }
 .form-fields label span { color: var(--deep-rose); }
 .form-fields small { color: var(--muted); font-size: .81rem; font-weight: 400; }
-.form-wide { grid-column: 1 / -1; }
+.form-wide, .form-scheduling { grid-column: 1 / -1; }
 .form-fields :is(input, select, textarea) { display: block; width: 100%; min-width: 0; min-height: 46px; margin-top: .3rem; padding: .58rem .7rem; border: 1px solid #cfbcc1; border-radius: 3px; background-color: var(--cream); font-size: 1rem; font-weight: 400; }
 .form-fields select { appearance: none; padding-right: 2.25rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2349343d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .7rem center; }
 .form-fields textarea { resize: vertical; }
+.form-fields [aria-invalid="true"] { border-color: var(--deep-rose); box-shadow: inset 0 0 0 1px var(--deep-rose); }
+.form-fields .form-error { display: block; margin-top: .25rem; color: var(--deep-rose); font-weight: 600; }
+.appointment-form .form-validation { margin: 0 0 .75rem; color: var(--deep-rose); font-size: .875rem; }
+.form-booking-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .65rem; }
+.form-booking-actions .button { min-width: 0; padding-inline: .75rem; }
+.instagram-booking-button { border-color: #a77786; background: linear-gradient(110deg, var(--blush), var(--nude)); color: var(--plum); }
+.instagram-booking-button:hover { border-color: var(--deep-rose); background: #f4d4dd; }
+.form-booking-actions .button:active:not(:disabled) { transform: translateY(1px); }
+.appointment-form button:disabled { opacity: .7; cursor: wait; }
 .appointment-form .form-status { margin: .65rem 0 0; }
-.form-status a { color: var(--deep-rose); }
+.form-status a, .form-instagram-links a { color: var(--deep-rose); }
+.form-instagram-status { margin-top: .8rem; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: 3px; background: var(--cream); font-size: .875rem; }
+.form-instagram-status textarea { display: block; width: 100%; min-width: 0; margin: .65rem 0; padding: .6rem; border: 1px solid #cfbcc1; border-radius: 3px; background: #fffdfb; font-size: 1rem; resize: vertical; }
+.form-instagram-links { display: flex; flex-wrap: wrap; column-gap: 1rem; }
+
+@container (min-width: 32rem) {
+  .form-scheduling { grid-column: auto; }
+}
 
 .site-footer { padding: 3.25rem 0 1rem; background: var(--dark); color: #f3dfe5; }
 .footer-main { display: grid; grid-template-columns: 1.15fr .8fr 1fr; gap: 1.5rem 3rem; padding-bottom: 2.1rem; }

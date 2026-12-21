@@ -4,9 +4,16 @@ export const studio = {
   telephone: 'tel:+917398469764',
   whatsapp: 'https://wa.me/917398469764',
   instagram: 'https://www.instagram.com/gungun_makeoverstudio/',
+  instagramDm: 'https://ig.me/m/gungun_makeoverstudio',
   instagramHandle: '@gungun_makeoverstudio',
   address: ['Chanda Rani Palace Ke Samne,', 'Rath Kurra Road,', 'Rath, Uttar Pradesh, India.'],
 }
+
+// Enquiry preferences only. Confirm studio hours before treating these as bookable slots.
+export const appointmentTimes = [
+  '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM',
+  '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM', '7:00 PM',
+]
 
 const mapAddress = 'Chanda Rani Palace, Rath Kurra Road, Rath, Uttar Pradesh, India'
 export const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapAddress)}`
@@ -63,17 +70,30 @@ export function whatsappUrl(message) {
   return message ? `${studio.whatsapp}?text=${encodeURIComponent(message)}` : studio.whatsapp
 }
 
-export function appointmentMessage({ name, service, date, details }) {
+export function formatAppointmentDate(date) {
+  return date.split('-').reverse().join('-')
+}
+
+export function appointmentMessage({ firstName, lastName, service, date, time, details }) {
   return [
     'Hello Gungun Makeover Studio!',
     '',
     'I would like to enquire about an appointment.',
     '',
-    `Name: ${name}`,
-    `Service: ${service}`,
-    ...(date ? [`Event Date: ${date}`] : []),
-    ...(details ? [`Additional Details: ${details}`] : []),
+    'Customer Details:',
+    `First Name: ${firstName}`,
+    `Last Name: ${lastName}`,
     '',
-    'Please share availability and pricing.',
+    'Appointment Details:',
+    `Makeup Service: ${service}`,
+    `Event Date: ${date ? formatAppointmentDate(date) : 'Not provided'}`,
+    `Preferred Appointment Time: ${time}`,
+    '',
+    'Additional Details:',
+    details || 'No additional details provided.',
+    '',
+    'Please let me know about availability and appointment confirmation.',
+    '',
+    'Thank you!',
   ].join('\n')
 }

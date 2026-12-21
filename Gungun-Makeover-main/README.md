@@ -19,7 +19,9 @@ Import the new Git repository in Vercel and leave the Root Directory at the repo
 
 ## Update studio details and images
 
-Edit [src/studio.js](src/studio.js) to update the studio contact details, service menu or gallery entries. Keep the matching business metadata in [index.html](index.html) current. WhatsApp booking opens a prefilled conversation for the visitor to send. The site does not store enquiry details.
+Edit [src/studio.js](src/studio.js) to update the studio contact details, service menu or gallery entries. Keep the matching business metadata in [index.html](index.html) current. Both booking buttons prepare the same enquiry. WhatsApp opens a prefilled conversation, while Instagram copies the message for the visitor to paste into the studio's chat. If copying fails, visitors can copy the message from the form and open the chat or profile link. The site does not store enquiry details.
+
+Update `appointmentTimes` in [src/studio.js](src/studio.js) after confirming studio hours. The listed times are preferences subject to studio availability.
 
 Photos are stored in [public/images](public/images). Supply a 480-pixel-wide `-small.webp` image and a 960-pixel-wide `.webp` image with the same base name. The hero uses a 1440-pixel-wide full-size image. Update alt text, crop position and any custom image width in `src/studio.js`. The top navigation uses an optimized WebP copy of the supplied studio artwork.
 
